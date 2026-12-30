@@ -4,16 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy | Dev SF</title>
-    <!-- Favicon referencing your local resource -->
     <link rel="icon" type="image/png" href="resources/favicon.png">
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <script>
-        // Critical Script: Runs immediately to prevent theme flashing (FOUC)
         function applyTheme() {
             if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('dark');
@@ -23,205 +25,167 @@
         }
         applyTheme();
 
-        // Tailwind Config matching your main portfolio layout
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
                     colors: {
-                        brandYellow: '#FFEA00', 
-                        darkBg: '#090d16',      
-                        cardBg: '#131c2e',      
-                        lightBg: '#f8fafc',     
-                        lightCard: '#ffffff',   
+                        brandYellow: '#FFEA00',
+                        brandBlack: '#09090b',
+                        surfaceDark: '#121215',
+                        borderDark: '#27272a',
                     }
                 }
             }
         }
     </script>
 </head>
-<body class="bg-lightBg text-slate-800 dark:bg-darkBg dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+<body class="bg-zinc-50 text-zinc-900 dark:bg-brandBlack dark:text-zinc-100 font-sans antialiased selection:bg-brandYellow selection:text-black transition-colors duration-200">
 
-    <!-- Navbar -->
-    <header class="sticky top-0 z-50 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/60 transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Logo & Name -->
+    <!-- Floating Glass Navbar -->
+    <div class="sticky top-0 z-50 px-4 pt-4">
+        <header class="max-w-6xl mx-auto bg-white/80 dark:bg-surfaceDark/80 backdrop-blur-xl border border-zinc-200 dark:border-borderDark rounded-2xl px-5 h-16 flex items-center justify-between shadow-sm">
             <a href="index.html" class="flex items-center gap-3 group">
-                <img src="resources/favicon.png" alt="Dev SF Logo" class="w-10 h-10 rounded-lg object-cover border border-brandYellow/50 group-hover:scale-105 transition">
-                <span class="text-xl font-black tracking-wider text-slate-900 dark:text-white transition-colors">
-                    DEV <span class="text-slate-950 dark:text-brandYellow bg-brandYellow dark:bg-transparent px-1 rounded sm:p-0">SF</span>
+                <img src="resources/favicon.png" alt="Dev SF Logo" class="w-9 h-9 rounded-xl object-cover border border-brandYellow/60 group-hover:rotate-3 transition">
+                <span class="text-lg font-extrabold tracking-tight text-zinc-900 dark:text-white">
+                    DEV <span class="bg-brandYellow text-black px-1.5 py-0.5 rounded-md ml-0.5">SF</span>
                 </span>
             </a>
-            
-            <!-- Navigation Links -->
-            <nav class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide text-slate-600 dark:text-slate-400">
-                <a href="index.html" class="hover:text-slate-900 dark:hover:text-brandYellow transition">Home</a>
-                <a href="index.html#games" class="hover:text-slate-900 dark:hover:text-brandYellow transition">Games</a>
-                <a href="#policy-content" class="text-brandYellow">Privacy Policy</a>
+
+            <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-zinc-600 dark:text-zinc-400">
+                <a href="index.html" class="px-4 py-2 rounded-xl hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition">Home</a>
+                <a href="index.html#projects" class="px-4 py-2 rounded-xl hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition">Projects</a>
+                <span class="px-4 py-2 rounded-xl text-amber-600 dark:text-brandYellow bg-amber-50 dark:bg-brandYellow/10">Privacy Policy</span>
             </nav>
 
-            <!-- Interface Controller Hub -->
-            <div class="flex items-center gap-4">
-                
-                <!-- Theme Controller Menu -->
-                <div class="relative inline-block text-left">
-                    <button id="themeToggleBtn" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-cardBg border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition flex items-center justify-center">
-                        <i id="themeBtnIcon" class="fa-solid fa-circle-half-stroke text-base"></i>
+            <div class="flex items-center gap-2.5">
+                <div class="relative">
+                    <button id="themeToggleBtn" type="button" class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-borderDark hover:border-brandYellow/60 text-zinc-700 dark:text-zinc-300 transition flex items-center justify-center">
+                        <i id="themeBtnIcon" class="fa-solid fa-circle-half-stroke text-sm"></i>
                     </button>
-                    
-                    <!-- Dropdown Options Menu -->
-                    <div id="themeMenu" class="hidden absolute right-0 mt-2 w-36 rounded-xl bg-white dark:bg-cardBg border border-slate-200 dark:border-slate-800 shadow-xl z-50 overflow-hidden transform opacity-100 scale-100 transition focus:outline-none">
+                    <div id="themeMenu" class="hidden absolute right-0 mt-2 w-36 rounded-xl bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-borderDark shadow-xl z-50 overflow-hidden">
                         <div class="py-1 text-sm font-medium">
-                            <button onclick="setThemeMode('light')" class="w-full text-left px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 flex items-center gap-2">
-                                <i class="fa-solid fa-sun text-amber-500"></i> Light
+                            <button onclick="setThemeMode('light')" class="w-full text-left px-4 py-2.5 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2.5">
+                                <i class="fa-solid fa-sun text-amber-500 w-4"></i> Light
                             </button>
-                            <button onclick="setThemeMode('dark')" class="w-full text-left px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 flex items-center gap-2">
-                                <i class="fa-solid fa-moon text-indigo-400"></i> Dark
+                            <button onclick="setThemeMode('dark')" class="w-full text-left px-4 py-2.5 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2.5">
+                                <i class="fa-solid fa-moon text-indigo-400 w-4"></i> Dark
                             </button>
-                            <button onclick="setThemeMode('system')" class="w-full text-left px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 flex items-center gap-2">
-                                <i class="fa-solid fa-desktop text-slate-400"></i> System
+                            <button onclick="setThemeMode('system')" class="w-full text-left px-4 py-2.5 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2.5">
+                                <i class="fa-solid fa-desktop text-zinc-400 w-4"></i> System
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Main Store Action -->
-                <a href="https://play.google.com/store/apps/dev?id=8298459843311955387" target="_blank" class="bg-brandYellow hover:bg-yellow-400 text-slate-950 px-5 py-2.5 rounded-xl text-sm font-bold transition inline-flex items-center gap-2 shadow-lg shadow-brandYellow/10">
-                    <i class="fa-brands fa-google-play text-base"></i> Play Store
+                <a href="https://play.google.com/store/apps/dev?id=8298459843311955387" target="_blank" class="bg-brandYellow hover:bg-yellow-300 text-black px-4 py-2.5 rounded-xl text-sm font-bold transition inline-flex items-center gap-2">
+                    <i class="fa-brands fa-google-play"></i> <span class="hidden sm:inline">Play Store</span>
                 </a>
             </div>
-        </div>
-    </header>
+        </header>
+    </div>
 
-    <!-- Page Title Header -->
-    <section class="border-b border-slate-200 dark:border-slate-900 bg-slate-50 dark:bg-slate-900/20 py-12 transition-colors">
-        <div class="max-w-4xl mx-auto px-4 text-center md:text-left">
-            <h1 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">Privacy Policy</h1>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Last Updated: April 2026</p>
-        </div>
+    <!-- Header -->
+    <section class="max-w-4xl mx-auto px-4 pt-16 pb-8">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-brandYellow mb-2">// Legal</p>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Privacy Policy</h1>
+        <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-2 font-mono">Last Updated: December 2026</p>
     </section>
 
-    <!-- Document Content Container -->
-    <main id="policy-content" class="max-w-4xl mx-auto px-4 py-16">
-        <div class="bg-lightCard dark:bg-cardBg border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 sm:p-10 shadow-sm dark:shadow-none space-y-8 text-slate-700 dark:text-slate-300 transition-colors leading-relaxed">
+    <!-- Policy Content -->
+    <main class="max-w-4xl mx-auto px-4 pb-20">
+        <div class="bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-borderDark rounded-3xl p-7 sm:p-10 space-y-8 text-zinc-700 dark:text-zinc-300 leading-relaxed shadow-sm">
             
-            <!-- Section 1 -->
             <section class="space-y-3">
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="w-1.5 h-5 bg-brandYellow rounded-full"></span> 1. Introduction
+                <h2 class="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-brandYellow"></span> 1. Introduction
                 </h2>
                 <p>
-                    Welcome to <strong>Dev SF</strong>. This Privacy Policy governs your use of the mobile applications, including <strong>Fuel Run: Endless Drive</strong>, and any related services provided by us. As an indie developer, protecting your shared privacy and tracking footprints remains a major design focus during our implementation cycles.
+                    Welcome to <strong>Dev SF</strong>. This Privacy Policy explains how information is handled when you use our mobile games and cross-platform applications, including <strong>Fuel Run</strong> and <strong>Tilawatly</strong>, as well as any related services provided by Dev SF.
                 </p>
                 <p>
-                    By downloading or using our mobile games, you agree to the collection and use of information in accordance with this policy ruleset. If you do not consent to these actions, please stop interacting with the running applications natively.
+                    By downloading or using our apps and games, you agree to the practices described in this policy. If you do not agree, please discontinue use of the application.
                 </p>
             </section>
 
-            <!-- Section 2 -->
             <section class="space-y-3">
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="w-1.5 h-5 bg-brandYellow rounded-full"></span> 2. Information Collection & Use
+                <h2 class="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-brandYellow"></span> 2. Information Collection & Use
                 </h2>
                 <p>
-                    For a smoother gameplay interface and optimized mobile rendering stability, our packages require access to specific device properties. The app explicitly integrates standard operational tools that process external metadata handles.
+                    We do not collect personal information such as your name, email, or physical address unless you voluntarily contact us for support. Depending on the app you use, limited technical data may be processed:
                 </p>
                 <ul class="list-disc pl-6 space-y-2 text-sm">
-                    <li><strong>Log Files & Telemetry:</strong> When unexpected layout execution exceptions occur, device diagnostics, target API level profiles, frame constraints, and operational execution errors are processed strictly to secure core application health.</li>
-                    <li><strong>Device Descriptors:</strong> Data elements such as Advertising ID structures are assessed natively to manage monetization delivery channels seamlessly.</li>
+                    <li><strong>Fuel Run (Game):</strong> May process device diagnostics, crash logs, and advertising identifiers strictly for stability, gameplay performance, and ad delivery.</li>
+                    <li><strong>Tilawatly (App):</strong> Stores reading progress, bookmarks, and preferences locally on your device (via SQLite). Any network access is strictly used for features such as audio streaming or content updates.</li>
                 </ul>
             </section>
 
-            <!-- Section 3 -->
             <section class="space-y-3">
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="w-1.5 h-5 bg-brandYellow rounded-full"></span> 3. Third-Party Integration Frameworks
+                <h2 class="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-brandYellow"></span> 3. Third-Party Services
                 </h2>
                 <p>
-                    The application interfaces with certified external services that record independent structural actions to fulfill operational safety and display ad mediation streams. Below are links directly detailing their unique data validation methodologies:
+                    Some applications (such as Fuel Run) integrate third-party SDKs for platform services and ad mediation. You can review their respective privacy policies below:
                 </p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                    <a href="https://policies.google.com/privacy" target="_blank" class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-900 dark:text-slate-200 hover:border-brandYellow/40 transition flex items-center gap-2">
-                        <i class="fa-brands fa-google text-slate-400"></i> Google Play Services
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                    <a href="https://policies.google.com/privacy" target="_blank" class="p-3.5 bg-zinc-50 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-borderDark text-xs font-bold text-zinc-900 dark:text-zinc-200 hover:border-brandYellow transition flex items-center gap-2">
+                        <i class="fa-brands fa-google text-zinc-400"></i> Google Play Services
                     </a>
-                    <a href="https://support.google.com/admob/answer/6128543" target="_blank" class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-900 dark:text-slate-200 hover:border-brandYellow/40 transition flex items-center gap-2">
-                        <i class="fa-solid fa-rectangle-ad text-slate-400"></i> Google AdMob
+                    <a href="https://support.google.com/admob/answer/6128543" target="_blank" class="p-3.5 bg-zinc-50 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-borderDark text-xs font-bold text-zinc-900 dark:text-zinc-200 hover:border-brandYellow transition flex items-center gap-2">
+                        <i class="fa-solid fa-rectangle-ad text-zinc-400"></i> Google AdMob
                     </a>
-                    <a href="https://knowledge.ironsrc.com/articles/shared/ironsource-mobile-privacy-policy/" target="_blank" class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-900 dark:text-slate-200 hover:border-brandYellow/40 transition flex items-center gap-2">
-                        <i class="fa-solid fa-layer-group text-slate-400"></i> ironSource LevelPlay Mediation
+                    <a href="https://knowledge.ironsrc.com/articles/shared/ironsource-mobile-privacy-policy/" target="_blank" class="p-3.5 bg-zinc-50 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-borderDark text-xs font-bold text-zinc-900 dark:text-zinc-200 hover:border-brandYellow transition flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-zinc-400"></i> LevelPlay Mediation
                     </a>
                 </div>
             </section>
 
-            <!-- Section 4 -->
             <section class="space-y-3">
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="w-1.5 h-5 bg-brandYellow rounded-full"></span> 4. Ad Delivery & Cookie Storage
+                <h2 class="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-brandYellow"></span> 4. Children's Privacy
                 </h2>
                 <p>
-                    Cookies or local identifier files are structurally configured inside network calls to flag sequential connection repetitions. These trackable elements are handled explicitly by third-party ad networks to display optimized, non-intrusive promotional panels without breaking game memory buffers.
+                    Our applications do not knowingly collect personally identifiable information from children under the age of 13. If you believe a child has provided personal information, please contact us so we can remove it promptly.
                 </p>
             </section>
 
-            <!-- Section 5 -->
             <section class="space-y-3">
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="w-1.5 h-5 bg-brandYellow rounded-full"></span> 5. Children's Privacy Controls
+                <h2 class="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-brandYellow"></span> 5. Security & Updates
                 </h2>
                 <p>
-                    Our core mobile games are designed for general audiences and do not intentionally capture information from children under the age of 13. If any data from a child under 13 is found within our systems, it will be deleted immediately. Parents can contact us directly via email to request data removal.
+                    We take reasonable measures to keep our applications safe and updated. However, no method of electronic transmission or storage is 100% secure. This Privacy Policy may be updated from time to time, with changes taking effect immediately upon posting here.
                 </p>
             </section>
 
-            <!-- Section 6 -->
-            <section class="space-y-3">
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="w-1.5 h-5 bg-brandYellow rounded-full"></span> 6. Security Standards
+            <section class="space-y-3 pt-4 border-t border-zinc-200 dark:border-borderDark">
+                <h2 class="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-brandYellow"></span> 6. Contact Us
                 </h2>
-                <p>
-                    We use commercial-grade security practices to safeguard data transfers during network handshakes. However, please remember that no transmission method over the internet or mobile data network is 100% secure, and absolute security cannot be guaranteed.
+                <p class="text-sm">
+                    If you have any questions about this Privacy Policy, you can contact Dev SF at:
                 </p>
-            </section>
-
-            <!-- Section 7 -->
-            <section class="space-y-3">
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="w-1.5 h-5 bg-brandYellow rounded-full"></span> 7. Changes to This Policy
-                </h2>
-                <p>
-                    This Privacy Policy may be updated periodically. Any adjustments become active immediately upon being published to this page. You are encouraged to review this documentation from time to time to stay updated on how we handle privacy.
-                </p>
-            </section>
-
-            <!-- Section 8 -->
-            <section class="space-y-3">
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="w-1.5 h-5 bg-brandYellow rounded-full"></span> 8. Contact Information
-                </h2>
-                <p>
-                    If you have questions regarding data retention, structural interface rules, or security loops within our games, you can contact us at our support email address:
-                </p>
-                <p class="pt-1">
-                    <a href="mailto:mail.faisalrehman.345@gmail.com" class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-brandYellow hover:underline">
-                        <i class="fa-solid fa-envelope"></i> mail.faisalrehman.345@gmail.com
-                    </a>
-                </p>
+                <a href="mailto:mail.faisalrehman.345@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-borderDark text-sm font-bold text-zinc-900 dark:text-brandYellow hover:border-brandYellow transition">
+                    <i class="fa-solid fa-envelope"></i> mail.faisalrehman.345@gmail.com
+                </a>
             </section>
 
         </div>
     </main>
 
-    <!-- Document Footer -->
-    <footer class="border-t border-slate-200 dark:border-slate-900 py-12 bg-white dark:bg-darkBg transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col sm:flex-row justify-between text-xs text-slate-400 dark:text-slate-500 gap-4">
-            <p>&copy; 2026 Dev SF. Handcrafted natively with Tailwind CSS. All platform badges and store assets belong to Google LLC.</p>
-            <div class="space-x-6">
-                <a href="index.html" class="hover:text-slate-900 dark:hover:text-brandYellow transition">Return to Home</a>
-            </div>
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+        <div class="border-t border-zinc-200 dark:border-borderDark pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <p>&copy; 2026 Dev SF. All rights reserved.</p>
+            <a href="index.html" class="hover:text-zinc-900 dark:hover:text-brandYellow transition font-medium">Return to Home</a>
         </div>
     </footer>
 
-    <!-- Runtime Theme Engine Script Logic -->
     <script>
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const themeMenu = document.getElementById('themeMenu');
@@ -237,7 +201,7 @@
         });
 
         function updateToggleIcon(mode) {
-            themeBtnIcon.className = 'fa-solid text-base';
+            themeBtnIcon.className = 'fa-solid text-sm';
             if (mode === 'light') {
                 themeBtnIcon.classList.add('fa-sun', 'text-amber-500');
             } else if (mode === 'dark') {
@@ -255,7 +219,6 @@
             } else {
                 localStorage.removeItem('theme');
             }
-            
             applyTheme();
             updateToggleIcon(mode);
             themeMenu.classList.add('hidden');

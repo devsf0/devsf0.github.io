@@ -3,17 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dev SF | Godot Game Developer</title>
-    <!-- Updated Favicon location -->
+    <title>Dev SF | Indie Game & App Studio</title>
     <link rel="icon" type="image/png" href="resources/favicon.png">
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <script>
-        // Critical Script: Runs immediately to prevent theme flashing (FOUC)
         function applyTheme() {
             if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('dark');
@@ -23,266 +25,321 @@
         }
         applyTheme();
 
-        // Tailwind Config with Support for Light & Dark Design Ecosystems
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
                     colors: {
-                        brandYellow: '#FFEA00', // Core corporate accent identifier
-                        darkBg: '#090d16',      // Deep premium navy space background
-                        cardBg: '#131c2e',      // Lighter variant structural layout cards
-                        lightBg: '#f8fafc',     // Pristine clean slate base background
-                        lightCard: '#ffffff',   // Sharp contrasting elements for daytime readability
+                        brandYellow: '#FFEA00',
+                        brandBlack: '#09090b',
+                        surfaceDark: '#121215',
+                        borderDark: '#27272a',
                     }
                 }
             }
         }
     </script>
     <style>
-        .yellow-glow {
-            box-shadow: 0 0 20px rgba(255, 234, 0, 0.06);
+        .bg-dot-pattern {
+            background-image: radial-gradient(rgba(113, 113, 122, 0.25) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .card-hover {
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
         }
     </style>
 </head>
-<body class="bg-lightBg text-slate-800 dark:bg-darkBg dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+<body class="bg-zinc-50 text-zinc-900 dark:bg-brandBlack dark:text-zinc-100 font-sans antialiased selection:bg-brandYellow selection:text-black transition-colors duration-200">
 
-    <!-- Navbar -->
-    <header class="sticky top-0 z-50 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/60 transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Logo & Name -->
+    <!-- Floating Glass Navbar -->
+    <div class="sticky top-0 z-50 px-4 pt-4">
+        <header class="max-w-6xl mx-auto bg-white/80 dark:bg-surfaceDark/80 backdrop-blur-xl border border-zinc-200 dark:border-borderDark rounded-2xl px-5 h-16 flex items-center justify-between shadow-sm">
+            <!-- Brand -->
             <a href="#" class="flex items-center gap-3 group">
-                <img src="resources/favicon.png" alt="Dev SF Logo" class="w-10 h-10 rounded-lg object-cover border border-brandYellow/50 group-hover:scale-105 transition">
-                <span class="text-xl font-black tracking-wider text-slate-900 dark:text-white transition-colors">
-                    DEV <span class="text-slate-950 dark:text-brandYellow bg-brandYellow dark:bg-transparent px-1 rounded sm:p-0">SF</span>
+                <img src="resources/favicon.png" alt="Dev SF Logo" class="w-9 h-9 rounded-xl object-cover border border-brandYellow/60 group-hover:rotate-3 transition">
+                <span class="text-lg font-extrabold tracking-tight text-zinc-900 dark:text-white">
+                    DEV <span class="bg-brandYellow text-black px-1.5 py-0.5 rounded-md ml-0.5">SF</span>
                 </span>
             </a>
-            
-            <!-- Navigation Links -->
-            <nav class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide text-slate-600 dark:text-slate-400">
-                <a href="#games" class="hover:text-slate-900 dark:hover:text-brandYellow transition">Games</a>
-                <a href="#expertise" class="hover:text-slate-900 dark:hover:text-brandYellow transition">Expertise</a>
-                <a href="#contact" class="hover:text-slate-900 dark:hover:text-brandYellow transition">Contact</a>
+
+            <!-- Nav Links -->
+            <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-zinc-600 dark:text-zinc-400">
+                <a href="#projects" class="px-4 py-2 rounded-xl hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition">Projects</a>
+                <a href="#stack" class="px-4 py-2 rounded-xl hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition">Tech Stack</a>
+                <a href="#contact" class="px-4 py-2 rounded-xl hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition">Contact</a>
             </nav>
 
-            <!-- Interface Controller Hub (Theme Dropdown + Action Button) -->
-            <div class="flex items-center gap-4">
-                
-                <!-- Theme Controller Menu -->
-                <div class="relative inline-block text-left">
-                    <button id="themeToggleBtn" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-cardBg border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition flex items-center justify-center" aria-haspopup="true">
-                        <i id="themeBtnIcon" class="fa-solid fa-circle-half-stroke text-base"></i>
+            <!-- Controls -->
+            <div class="flex items-center gap-2.5">
+                <!-- Theme Dropdown -->
+                <div class="relative">
+                    <button id="themeToggleBtn" type="button" class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-borderDark hover:border-brandYellow/60 text-zinc-700 dark:text-zinc-300 transition flex items-center justify-center" aria-label="Toggle theme">
+                        <i id="themeBtnIcon" class="fa-solid fa-circle-half-stroke text-sm"></i>
                     </button>
-                    
-                    <!-- Dropdown Options Menu Grid Container -->
-                    <div id="themeMenu" class="hidden absolute right-0 mt-2 w-36 rounded-xl bg-white dark:bg-cardBg border border-slate-200 dark:border-slate-800 shadow-xl z-50 overflow-hidden transform opacity-100 scale-100 transition focus:outline-none">
+                    <div id="themeMenu" class="hidden absolute right-0 mt-2 w-36 rounded-xl bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-borderDark shadow-xl z-50 overflow-hidden">
                         <div class="py-1 text-sm font-medium">
-                            <button onclick="setThemeMode('light')" class="w-full text-left px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 flex items-center gap-2">
-                                <i class="fa-solid fa-sun text-amber-500"></i> Light
+                            <button onclick="setThemeMode('light')" class="w-full text-left px-4 py-2.5 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2.5">
+                                <i class="fa-solid fa-sun text-amber-500 w-4"></i> Light
                             </button>
-                            <button onclick="setThemeMode('dark')" class="w-full text-left px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 flex items-center gap-2">
-                                <i class="fa-solid fa-moon text-indigo-400"></i> Dark
+                            <button onclick="setThemeMode('dark')" class="w-full text-left px-4 py-2.5 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2.5">
+                                <i class="fa-solid fa-moon text-indigo-400 w-4"></i> Dark
                             </button>
-                            <button onclick="setThemeMode('system')" class="w-full text-left px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 flex items-center gap-2">
-                                <i class="fa-solid fa-desktop text-slate-400"></i> System
+                            <button onclick="setThemeMode('system')" class="w-full text-left px-4 py-2.5 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2.5">
+                                <i class="fa-solid fa-desktop text-zinc-400 w-4"></i> System
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Main Store Action -->
-                <a href="https://play.google.com/store/apps/dev?id=8298459843311955387" target="_blank" class="bg-brandYellow hover:bg-yellow-400 text-slate-950 px-5 py-2.5 rounded-xl text-sm font-bold transition inline-flex items-center gap-2 shadow-lg shadow-brandYellow/10">
-                    <i class="fa-brands fa-google-play text-base"></i> Play Store
+                <!-- Play Store Button -->
+                <a href="https://play.google.com/store/apps/dev?id=8298459843311955387" target="_blank" class="bg-brandYellow hover:bg-yellow-300 text-black px-4 py-2.5 rounded-xl text-sm font-bold transition inline-flex items-center gap-2">
+                    <i class="fa-brands fa-google-play"></i> <span class="hidden sm:inline">Play Store</span>
                 </a>
             </div>
-        </div>
-    </header>
+        </header>
+    </div>
 
-    <!-- Hero Showcase Panel -->
-    <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden py-20 px-4">
-        <!-- Abstract Dynamic Architecture Grid Lines -->
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#64748b0a_1px,transparent_1px),linear-gradient(to_bottom,#64748b0a_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1f293710_1px,transparent_1px),linear-gradient(to_bottom,#1f293710_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(255,234,0,0.04),transparent_60%)] dark:bg-[radial-gradient(circle_at_50%_40%,rgba(255,234,0,0.06),transparent_60%)]"></div>
-        
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-24 sm:py-32 px-4">
+        <div class="absolute inset-0 bg-dot-pattern opacity-60 pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[320px] bg-brandYellow/10 dark:bg-brandYellow/10 blur-[120px] rounded-full pointer-events-none"></div>
+
         <div class="max-w-4xl mx-auto text-center relative z-10">
-            <span class="inline-block px-4 py-1.5 bg-slate-200/50 dark:bg-brandYellow/10 text-slate-800 dark:text-brandYellow rounded-full text-xs font-bold uppercase tracking-widest mb-6 border border-slate-300 dark:border-brandYellow/20 transition-colors">
-                <i class="fa-solid fa-circle text-[8px] mr-1.5 text-green-500 animate-pulse"></i> Solo Indie Game Studio
-            </span>
-            <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-6 text-slate-900 dark:text-white leading-none transition-colors">
-                High-Performance <br class="hidden sm:block">
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-slate-950 to-slate-700 dark:from-brandYellow dark:to-yellow-400">Godot Mobile Games</span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-borderDark text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-300 mb-8 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Indie Game & Cross-Platform App Studio
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] mb-6">
+                Building Fast <span class="relative inline-block">
+                    <span class="relative z-10">Games</span>
+                    <span class="absolute bottom-1 left-0 w-full h-3 sm:h-4 bg-brandYellow/80 dark:bg-brandYellow/30 -z-0 rounded-sm"></span>
+                </span><br>
+                & Clean <span class="text-zinc-500 dark:text-zinc-400">Software</span>.
             </h1>
-            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed transition-colors">
-                Crafting polished Android experiences with a heavy focus on advanced vehicle physics, stable target frame rates, and seamless ad architectures.
+
+            <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Independent developer crafting high-frame-rate Android games in <strong class="text-zinc-900 dark:text-white font-semibold">Godot Engine</strong> and lightweight cross-platform apps in <strong class="text-zinc-900 dark:text-white font-semibold">Qt 6 & C++</strong>.
             </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#games" class="bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white px-7 py-3.5 rounded-xl font-bold transition tracking-wide shadow-md">
-                    Explore Portfolio
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-zinc-900 dark:bg-brandYellow text-white dark:text-black font-bold text-sm hover:opacity-90 transition inline-flex items-center justify-center gap-2 shadow-lg shadow-black/5 dark:shadow-brandYellow/10">
+                    View My Projects <i class="fa-solid fa-arrow-down text-xs"></i>
                 </a>
-                <a href="https://play.google.com/store/apps/dev?id=8298459843311955387" target="_blank" class="bg-white dark:bg-transparent hover:bg-slate-100 dark:hover:bg-brandYellow/5 text-slate-800 dark:text-brandYellow border border-slate-300 dark:border-brandYellow/40 px-7 py-3.5 rounded-xl font-bold transition tracking-wide inline-flex items-center justify-center gap-2 shadow-sm">
-                    Google Play Developer Page <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                <a href="https://github.com/dev-sf-0" target="_blank" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-borderDark text-zinc-800 dark:text-zinc-200 font-bold text-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition inline-flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-github text-base"></i> GitHub Profile
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Published Projects Grid -->
-    <section id="games" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-slate-200 dark:border-slate-900/60 transition-colors">
-        <div class="mb-16 text-center md:text-left">
-            <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl transition-colors">Published Releases</h2>
-            <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-xl transition-colors">Optimized indie projects built from scratch and engineered entirely in Godot.</p>
+    <!-- Projects Showcase -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+                <p class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-brandYellow mb-2">// Portfolio</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Featured Projects</h2>
+            </div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-md">
+                Two active flagship products built from the ground up with a focus on performance, usability, and clean architecture.
+            </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            
-            <!-- Game Card: Fuel Run -->
-            <div class="bg-lightCard dark:bg-cardBg rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800/80 hover:border-brandYellow/40 dark:hover:border-brandYellow/30 transition-all duration-300 flex flex-col group yellow-glow shadow-sm dark:shadow-none">
-                <div class="relative aspect-[16/9] bg-slate-950 overflow-hidden">
-                    <div class="absolute inset-0 bg-gradient-to-t from-white/10 dark:from-cardBg via-transparent to-transparent z-10"></div>
-                    <img src="resources/Fuel Run Icon.png" alt="Fuel Run Banner" class="object-cover w-full h-full group-hover:scale-102 transition duration-500 opacity-90 dark:opacity-80">
-                    <span class="absolute top-4 left-4 z-20 bg-slate-950/85 backdrop-blur-md text-brandYellow border border-brandYellow/30 text-xs font-black px-3 py-1.5 rounded-lg tracking-wider uppercase">
-                        Live on Play Store
-                    </span>
-                </div>
-                <div class="p-8 flex-1 flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-2xl font-black text-slate-900 dark:text-white group-hover:text-brandYellow dark:group-hover:text-brandYellow transition mb-3">Fuel Run: Highway Car Racing</h3>
-                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 transition-colors">
-                            An intense arcade driving simulator engineered with responsive vehicle physics. Features specialized mobile mechanics, throttle control configurations, procedural endless road loops, and optimized low-draw-call layouts meant for premium mobile fluidity.
-                        </p>
-                        <!-- Tech Badges -->
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="text-[11px] font-bold px-2.5 py-1 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 rounded-md border border-slate-200 dark:border-slate-800">Godot GdScript, C#</span>
-                            <span class="text-[11px] font-bold px-2.5 py-1 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 rounded-md border border-slate-200 dark:border-slate-800">Custom Vehicle Physics</span>
-                            <span class="text-[11px] font-bold px-2.5 py-1 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 rounded-md border border-slate-200 dark:border-slate-800">AdMediation / LevelPlay</span>
+
+            <!-- Project 1: Fuel Run -->
+            <article class="card-hover bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-borderDark hover:border-brandYellow/70 dark:hover:border-brandYellow/60 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="relative aspect-[16/10] bg-zinc-950 overflow-hidden">
+                    <img src="resources/Fuel Run Icon.png" alt="Fuel Run Game" class="w-full h-full object-cover opacity-90 hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <div class="absolute top-4 left-4 flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-brandYellow text-black text-[11px] font-extrabold uppercase tracking-wider">Game</span>
+                        <span class="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-emerald-400 border border-emerald-500/30 text-[11px] font-bold flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live on Play Store
+                        </span>
+                    </div>
+                    <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between text-white">
+                        <div>
+                            <p class="text-xs font-mono text-zinc-300">com.devsf.fuelrun</p>
+                            <h3 class="text-2xl font-extrabold">Fuel Run</h3>
                         </div>
                     </div>
-                    <div class="pt-5 border-t border-slate-200 dark:border-slate-800/60 flex items-center justify-between transition-colors">
-                        <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
-                            <i class="fa-solid fa-wrench text-slate-700 dark:text-brandYellow"></i> Active Project
+                </div>
+
+                <div class="p-7 flex-1 flex flex-col justify-between">
+                    <div>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
+                            An endless highway driving game featuring custom vehicle physics, dynamic fuel & coin mechanics, procedural road segments, and smooth mobile performance. Rebuilt natively in Godot with ongoing C++ (GDExtension) optimizations.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mb-7">
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-borderDark text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-300">Godot Engine</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-borderDark text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-300">GDScript & C++</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-borderDark text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-300">Android</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-borderDark text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-300">LevelPlay Ads</span>
                         </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.devsf.fuelrun" target="_blank" class="text-slate-900 dark:text-brandYellow hover:text-brandYellow dark:hover:text-white font-bold text-sm inline-flex items-center gap-2 group/btn transition-colors">
-                            Download Game <i class="fa-solid fa-arrow-right text-xs group-hover/btn:translate-x-1 transition"></i>
+                    </div>
+
+                    <div class="pt-5 border-t border-zinc-200 dark:border-borderDark flex items-center justify-between">
+                        <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                            <i class="fa-solid fa-gamepad mr-1.5 text-amber-500 dark:text-brandYellow"></i> Endless Driving
+                        </span>
+                        <a href="https://play.google.com/store/apps/details?id=com.devsf.fuelrun" target="_blank" class="px-4 py-2 rounded-xl bg-zinc-900 dark:bg-brandYellow text-white dark:text-black text-xs font-bold hover:opacity-90 transition inline-flex items-center gap-2">
+                            Get on Play Store <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
                     </div>
                 </div>
-            </div>
+            </article>
 
-            <!-- Future Pipeline Card Placeholder -->
-            <div class="bg-slate-50 dark:bg-cardBg/30 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-800 p-8 flex flex-col items-center justify-center text-center group transition-colors">
-                <div class="w-16 h-16 rounded-full bg-white dark:bg-slate-900 flex items-center justify-center border border-slate-200 dark:border-slate-800 mb-4 group-hover:border-slate-400 dark:group-hover:border-brandYellow/30 transition">
-                    <i class="fa-solid fa-plus text-xl text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-brandYellow transition"></i>
+            <!-- Project 2: Tilawatly -->
+            <article class="card-hover bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-borderDark hover:border-emerald-500/60 dark:hover:border-emerald-400/50 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="relative aspect-[16/10] bg-gradient-to-br from-emerald-950 via-zinc-950 to-zinc-900 overflow-hidden flex items-center justify-center p-6">
+                    <!-- Decorative fallback visual in case Tilawatly image isn't added yet -->
+                    <img src="resources/Tilawatly Icon.jpg" alt="Tilawatly App" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-90 hover:scale-105 transition duration-500">
+                    <div class="text-center relative z-10 pointer-events-none">
+                        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-3xl backdrop-blur-sm">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <p class="font-mono text-[11px] uppercase tracking-widest text-emerald-300/80">Quran Reader & Audio</p>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute top-4 left-4 flex items-center gap-2 z-20">
+                        <span class="px-3 py-1 rounded-full bg-emerald-400 text-black text-[11px] font-extrabold uppercase tracking-wider">App</span>
+                        <span class="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-amber-300 border border-amber-400/30 text-[11px] font-bold flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span> In Active Development
+                        </span>
+                    </div>
+                    <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between text-white z-20">
+                        <div>
+                            <p class="text-xs font-mono text-zinc-300">Tilawatly by Dev SF</p>
+                            <h3 class="text-2xl font-extrabold">Tilawatly</h3>
+                        </div>
+                    </div>
                 </div>
-                <h3 class="text-lg font-bold text-slate-500 dark:text-slate-400 transition-colors">Next Project In Pipeline</h3>
-                <p class="text-xs text-slate-400 dark:text-slate-500 max-w-xs mt-1 transition-colors">Prototype mapping stage focusing on low-draw-call mobile physics simulation.</p>
-            </div>
+
+                <div class="p-7 flex-1 flex flex-col justify-between">
+                    <div>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
+                            A fast, distraction-free cross-platform Quran reading and recitation app. Built with a smooth Material 3 swipe-based reader interface, offline SQLite data management, and native audio playback controls for mobile and desktop.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mb-7">
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-borderDark text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-300">Qt 6 & QML</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-borderDark text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-300">C++</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-borderDark text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-300">SQLite</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-borderDark text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-300">Material 3</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-5 border-t border-zinc-200 dark:border-borderDark flex items-center justify-between">
+                        <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                            <i class="fa-solid fa-mobile-screen-button mr-1.5 text-emerald-500"></i> Cross-Platform
+                        </span>
+                        <span class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-borderDark text-zinc-700 dark:text-zinc-300 text-xs font-bold inline-flex items-center gap-2">
+                            Coming Soon <i class="fa-solid fa-clock text-[10px]"></i>
+                        </span>
+                    </div>
+                </div>
+            </article>
 
         </div>
     </section>
 
-    <!-- Core Technical Architecture Details -->
-    <section id="expertise" class="bg-white/50 dark:bg-slate-900/30 py-24 border-t border-slate-200 dark:border-slate-900 transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                
-                <div class="lg:col-span-1">
-                    <span class="text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-brandYellow bg-brandYellow dark:bg-transparent px-1.5 py-0.5 rounded sm:p-0">Engine Ecosystem</span>
-                    <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-4 transition-colors">Optimized Core Architecture</h2>
-                    <p class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed transition-colors">
-                        Writing decoupled, lightweight C# configurations inside Godot to bypass layout overhead and protect mobile hardware thermals during runtime loops.
-                    </p>
+    <!-- Bento Tech Stack / Expertise -->
+    <section id="stack" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+        <div class="mb-12">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-brandYellow mb-2">// Architecture</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">What I Build With</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Card 1 -->
+            <div class="p-7 rounded-3xl bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-borderDark">
+                <div class="w-11 h-11 rounded-2xl bg-brandYellow text-black flex items-center justify-center text-lg mb-5">
+                    <i class="fa-solid fa-car-side"></i>
                 </div>
+                <h3 class="text-lg font-bold mb-2">Game Development</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    Building optimized 2D & 3D mobile games in Godot Engine with custom vehicle physics, object pooling, and native C++ GDExtension modules.
+                </p>
+            </div>
 
-                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <!-- Expertise Module 1 -->
-                    <div class="p-6 bg-lightCard dark:bg-cardBg rounded-xl border border-slate-200 dark:border-slate-800/80 shadow-sm dark:shadow-none transition-colors">
-                        <div class="w-10 h-10 rounded-lg bg-slate-900 dark:bg-brandYellow/10 flex items-center justify-center text-brandYellow mb-4">
-                            <i class="fa-solid fa-car text-lg"></i>
-                        </div>
-                        <h4 class="font-bold text-lg text-slate-900 dark:text-white transition-colors">Custom Vehicle Physics</h4>
-                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed transition-colors">Calculated rigid-body wheel friction limits, transmission curves, and responsive mobile gear shifting structures.</p>
-                    </div>
-
-                    <!-- Expertise Module 2 -->
-                    <div class="p-6 bg-lightCard dark:bg-cardBg rounded-xl border border-slate-200 dark:border-slate-800/80 shadow-sm dark:shadow-none transition-colors">
-                        <div class="w-10 h-10 rounded-lg bg-slate-900 dark:bg-brandYellow/10 flex items-center justify-center text-brandYellow mb-4">
-                            <i class="fa-solid fa-mobile-screen text-lg"></i>
-                        </div>
-                        <h4 class="font-bold text-lg text-slate-900 dark:text-white transition-colors">Mobile Optimization</h4>
-                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed transition-colors">Aggressive texture atlas structures, performance batching profiling, and object pooling implementations.</p>
-                    </div>
-
-                    <!-- Expertise Module 3 -->
-                    <div class="p-6 bg-lightCard dark:bg-cardBg rounded-xl border border-slate-200 dark:border-slate-800/80 shadow-sm dark:shadow-none transition-colors">
-                        <div class="w-10 h-10 rounded-lg bg-slate-900 dark:bg-brandYellow/10 flex items-center justify-center text-brandYellow mb-4">
-                            <i class="fa-solid fa-rectangle-ad text-lg"></i>
-                        </div>
-                        <h4 class="font-bold text-lg text-slate-900 dark:text-white transition-colors">Mediation Systems</h4>
-                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed transition-colors">Clean script logic interfacing Google AdMob and LevelPlay SDK packages for uninterrupted network rendering.</p>
-                    </div>
-
-                    <!-- Expertise Module 4 -->
-                    <div class="p-6 bg-lightCard dark:bg-cardBg rounded-xl border border-slate-200 dark:border-slate-800/80 shadow-sm dark:shadow-none transition-colors">
-                        <div class="w-10 h-10 rounded-lg bg-slate-900 dark:bg-brandYellow/10 flex items-center justify-center text-brandYellow mb-4">
-                            <i class="fa-solid fa-code text-lg"></i>
-                        </div>
-                        <h4 class="font-bold text-lg text-slate-900 dark:text-white transition-colors">Pure Godot / C#</h4>
-                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed transition-colors">Solid design principles using performant object models to make codebase scaling highly structured and maintainable.</p>
-                    </div>
+            <!-- Card 2 -->
+            <div class="p-7 rounded-3xl bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-borderDark">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center text-lg mb-5">
+                    <i class="fa-solid fa-layer-group"></i>
                 </div>
+                <h3 class="text-lg font-bold mb-2">Cross-Platform Apps</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    Designing responsive mobile and desktop utilities using Qt 6, QML (Material 3), C++, and local SQLite databases for fast offline performance.
+                </p>
+            </div>
 
+            <!-- Card 3 -->
+            <div class="p-7 rounded-3xl bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-borderDark">
+                <div class="w-11 h-11 rounded-2xl bg-zinc-900 dark:bg-zinc-800 text-brandYellow flex items-center justify-center text-lg mb-5">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Performance & Ads</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    Low-draw-call optimization, memory-friendly asset pipelines, and clean Android v2 ad mediation addons (GodotLevelPlay & AdMob).
+                </p>
             </div>
         </div>
     </section>
 
-    <!-- Communication Hub & Document Footer -->
-    <footer id="contact" class="border-t border-slate-200 dark:border-slate-900 py-16 bg-white dark:bg-darkBg transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-8 pb-12 border-b border-slate-200 dark:border-slate-900 transition-colors">
-                <div class="text-center md:text-left">
-                    <h3 class="text-xl font-bold text-slate-900 dark:text-white transition-colors">Let's connect for inquiries or support</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 transition-colors">Open to testing loops, data breakdowns, and architecture collaborations.</p>
-                </div>
-                <div class="flex items-center gap-3">
-                    <a href="mailto:mail.faisalrehman.345@gmail.com" class="px-5 py-3 bg-slate-100 dark:bg-cardBg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-sm transition border border-slate-200 dark:border-slate-800 flex items-center gap-2 rounded-xl">
-                        <i class="fa-solid fa-envelope text-slate-900 dark:text-brandYellow"></i> Email Support
-                    </a>
-                    <a href="https://github.com/dev-sf-0" target="_blank" class="p-3.5 bg-slate-100 dark:bg-cardBg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition border border-slate-200 dark:border-slate-800 rounded-xl" title="GitHub Profile">
-                        <i class="fa-brands fa-github text-lg"></i>
-                    </a>
-                </div>
+    <!-- Contact & Footer -->
+    <footer id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16">
+        <div class="rounded-3xl bg-zinc-900 dark:bg-surfaceDark border border-zinc-800 dark:border-borderDark p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 text-white">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Get in touch with <span class="text-brandYellow">Dev SF</span></h2>
+                <p class="text-sm text-zinc-400 max-w-md">
+                    For app support, bug reports, feedback, or collaboration inquiries, feel free to reach out anytime.
+                </p>
             </div>
-            
-            <div class="mt-8 flex flex-col md:flex-row justify-between text-xs text-slate-400 dark:text-slate-500 gap-4">
-                <p>&copy; 2026 Dev SF. Handcrafted natively with Tailwind CSS. All platform badges and store assets belong to Google LLC.</p>
-                <div class="space-x-6">
-                    <a href="privacy.html" class="hover:text-slate-900 dark:hover:text-brandYellow transition">Privacy Policy</a>
-                    <a href="#" class="hover:text-slate-900 dark:hover:text-brandYellow transition">Terms of Service</a>
-                </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="mailto:mail.faisalrehman.345@gmail.com" class="px-5 py-3 rounded-xl bg-brandYellow hover:bg-yellow-300 text-black font-bold text-sm transition inline-flex items-center gap-2">
+                    <i class="fa-solid fa-envelope"></i> Email Support
+                </a>
+                <a href="https://github.com/dev-sf-0" target="_blank" class="px-4 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm transition inline-flex items-center gap-2 border border-zinc-700">
+                    <i class="fa-brands fa-github text-base"></i> GitHub
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-8 px-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-500">
+            <p>&copy; 2026 Dev SF. Built with Tailwind CSS.</p>
+            <div class="flex items-center gap-6">
+                <a href="privacy.html" class="hover:text-zinc-900 dark:hover:text-brandYellow transition font-medium">Privacy Policy</a>
+                <a href="https://play.google.com/store/apps/dev?id=8298459843311955387" target="_blank" class="hover:text-zinc-900 dark:hover:text-brandYellow transition font-medium">Google Play</a>
             </div>
         </div>
     </footer>
 
-    <!-- Core Runtime Theme Logic Engine -->
+    <!-- Theme Logic -->
     <script>
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const themeMenu = document.getElementById('themeMenu');
         const themeBtnIcon = document.getElementById('themeBtnIcon');
 
-        // Toggle UI Options Visibility Configuration
         themeToggleBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             themeMenu.classList.toggle('hidden');
         });
 
-        // Terminate Visibility Overlay on Click-Away Routine
         document.addEventListener('click', () => {
             themeMenu.classList.add('hidden');
         });
 
-        // Update Toggle Icon Visual State
         function updateToggleIcon(mode) {
-            themeBtnIcon.className = 'fa-solid text-base';
+            themeBtnIcon.className = 'fa-solid text-sm';
             if (mode === 'light') {
                 themeBtnIcon.classList.add('fa-sun', 'text-amber-500');
             } else if (mode === 'dark') {
@@ -292,7 +349,6 @@
             }
         }
 
-        // Active Theme Modifiers Logic
         function setThemeMode(mode) {
             if (mode === 'light') {
                 localStorage.theme = 'light';
@@ -301,13 +357,11 @@
             } else {
                 localStorage.removeItem('theme');
             }
-            
             applyTheme();
             updateToggleIcon(mode);
             themeMenu.classList.add('hidden');
         }
 
-        // On Page Setup Init: Set Active Selection Indicators
         if (!('theme' in localStorage)) {
             updateToggleIcon('system');
         } else {
